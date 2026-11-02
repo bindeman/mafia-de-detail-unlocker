@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+*.egg-info/
+.venv/
+*.ini
+!mde_unlocker.example.ini
+# never commit game files
+*.exe
+*.sds
+*.mdeu-original
+memory_map.xml
+game_constants.xml

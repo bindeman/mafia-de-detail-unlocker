@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mafia-de-detail-unlocker"
+version = "0.1.0"
+description = "Unofficial draw-distance / detail unlocker for Mafia: Definitive Edition (PC, Steam)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Games/Entertainment",
+]
+
+[project.scripts]
+mde-unlocker = "mde_unlocker.cli:main"
+
+[project.gui-scripts]
+mde-unlocker-gui = "mde_unlocker.gui:run"
+
+[tool.setuptools]
+packages = ["mde_unlocker"]
