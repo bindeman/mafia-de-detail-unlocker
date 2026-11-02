@@ -30,7 +30,9 @@ jobs:
           Copy-Item dist/MDE-Detail-Unlocker.exe, dist/mde-unlocker.exe, README.md, LICENSE -Destination $name
           python -m mde_unlocker write-config "$name/mde_unlocker.ini" --preset ultra
           Compress-Archive -Path $name -DestinationPath "$name.zip"
-          Get-FileHash "$name.zip" -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $name.zip" } | Out-File -Encoding ascii "$name.zip.sha256"
+          $hash = (Get-FileHash "$name.zip" -Algorithm SHA256).Hash.ToLower()
+          # LF line ending so `shasum -c` / `sha256sum -c` work on macOS and Linux too
+          [IO.File]::WriteAllText("$PWD/$name.zip.sha256", "$hash  $name.zip`n")
       - name: Publish release
         shell: pwsh
         env:
